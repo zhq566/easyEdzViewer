@@ -1,0 +1,25 @@
+# .NET build, publish and test output
+[Bb]in/
+[Oo]bj/
+/dist/
+/TestResults/
+*.binlog
+
+# Local IDE and Windows settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Local samples, third-party reference binaries and exported packages
+/example/
+*.edz
+*.partial
+
+# Local diagnostics and temporary files
+*.log
+*.tmp
+*.dmp

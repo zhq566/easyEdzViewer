@@ -1,0 +1,207 @@
+<Window x:Class="EasyEdz.Viewer.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Easy EDZ · 部件浏览" Width="1240" Height="780" MinWidth="900" MinHeight="520" AllowDrop="True" Drop="Dropped" PreviewKeyDown="WindowKey" Background="#F2F5F9" FontFamily="Microsoft YaHei UI" FontSize="15" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Auto" TextOptions.TextHintingMode="Fixed" SnapsToDevicePixels="True" UseLayoutRounding="True">
+<Window.Resources>
+  <SolidColorBrush x:Key="Line" Color="#DCE3EC"/>
+  <SolidColorBrush x:Key="Muted" Color="#505E6E"/>
+  <SolidColorBrush x:Key="Accent" Color="#2C6FD1"/>
+  <SolidColorBrush x:Key="AccentHover" Color="#245CAE"/>
+  <Style TargetType="Button">
+    <Setter Property="Padding" Value="14,6"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C9D3DF"/><Setter Property="Foreground" Value="#23303F"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="Button">
+        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#EFF4FA"/><Setter TargetName="Bd" Property="BorderBrush" Value="#9FB6CF"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="#E1EAF4"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{StaticResource Accent}"/><Setter Property="BorderBrush" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="White"/>
+    <Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="Button">
+        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentHover}"/></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="#1E4E93"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+    <Setter Property="MinHeight" Value="30"/><Setter Property="Padding" Value="8,5"/><Setter Property="BorderBrush" Value="#C9D3DF"/>
+    <Setter Property="Background" Value="White"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="TextBox">
+        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5">
+          <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}"/></Trigger>
+          <Trigger Property="IsReadOnly" Value="True"><Setter TargetName="Bd" Property="Background" Value="#F7F9FC"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="30"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="6,2"/></Style>
+  <Style x:Key="PreviewChoices" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+    <Style.Triggers>
+      <Trigger Property="HasItems" Value="False"><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+      <DataTrigger Binding="{Binding Items.Count, RelativeSource={RelativeSource Self}}" Value="1"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style TargetType="DataGrid">
+    <Setter Property="RowHeight" Value="28"/><Setter Property="ColumnHeaderHeight" Value="32"/><Setter Property="GridLinesVisibility" Value="Horizontal"/>
+    <Setter Property="HorizontalGridLinesBrush" Value="#EDF1F6"/><Setter Property="AlternatingRowBackground" Value="#F9FBFD"/>
+    <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="RowBackground" Value="White"/>
+    <Setter Property="SelectionMode" Value="Single"/>
+  </Style>
+  <Style TargetType="TreeView"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="Padding" Value="4"/></Style>
+  <Style TargetType="TabItem"><Setter Property="Padding" Value="14,6"/><Setter Property="Foreground" Value="#33414F"/></Style>
+  <Style x:Key="Card" TargetType="Border">
+    <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="8"/><Setter Property="Padding" Value="14,12"/>
+  </Style>
+  <Style x:Key="Section" TargetType="TextBlock">
+    <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#1F2B38"/><Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+</Window.Resources>
+<DockPanel Margin="18,16,18,12">
+  <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="18,14">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="打开 EDZ…" Click="Browse" VerticalAlignment="Center"/>
+      <StackPanel>
+        <TextBlock x:Name="PackageName" FontSize="21" FontWeight="SemiBold" Foreground="#18222E" TextTrimming="CharacterEllipsis" Text="拖入一个 EDZ 开始浏览"/>
+        <TextBlock Margin="0,3,0,0" Foreground="{StaticResource Muted}" Text="本地只读浏览 · 支持三级分类、查件、资源预览与选择导出"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+  <Border x:Name="LoadPanel" DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="16,12" Margin="0,10,0,0" Visibility="Collapsed">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" Content="取消" Click="CancelLoad" Margin="12,0,0,0" VerticalAlignment="Center"/>
+      <StackPanel>
+        <TextBlock x:Name="LoadStage" FontWeight="SemiBold" Foreground="#1F2B38" Text="正在读取部件包…"/>
+        <ProgressBar x:Name="LoadBar" Height="8" Margin="0,8,0,0" Minimum="0" Maximum="100" Foreground="{StaticResource Accent}" Background="#E8EEF7" BorderThickness="0"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="14,12,14,8" Margin="0,10,0,10">
+    <StackPanel>
+      <DockPanel Margin="0,0,0,10">
+        <TextBlock Text="制造商" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+        <ComboBox x:Name="Maker" Width="170" SelectionChanged="MakerChanged"/>
+        <TextBlock Text="搜索" Margin="18,0,8,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+        <TextBox x:Name="Query" Padding="9,5" ToolTip="部件编号、订货编号或类型编号（Ctrl+F）" TextChanged="FilterChanged"/>
+      </DockPanel>
+      <WrapPanel>
+        <Button Style="{StaticResource Primary}" Content="合并导出 EDZ…" Click="ExportCombined"/>
+        <Button Content="每部件导出 EDZ…" Click="ExportSingles"/>
+        <Button Content="勾选筛选结果" Click="CheckVisible"/>
+        <Button Content="清空勾选" Click="ClearChecked"/>
+        <TextBlock x:Name="CheckedCount" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="{StaticResource Muted}"/>
+      </WrapPanel>
+    </StackPanel>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Background="Transparent" Padding="2,8,2,0"><TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Text="本地只读"/></Border>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*" MinWidth="250"/><ColumnDefinition Width="8"/><ColumnDefinition Width="2*" MinWidth="320"/></Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Card}" Padding="8"><Grid>
+      <Grid.RowDefinitions><RowDefinition Height="*" MinHeight="60"/><RowDefinition Height="8"/><RowDefinition Height="2*" MinHeight="110"/></Grid.RowDefinitions>
+      <DockPanel><TextBlock DockPanel.Dock="Top" Style="{StaticResource Section}" Text="产品分类"/><TreeView x:Name="Categories" SelectedItemChanged="CategoryChanged"/></DockPanel>
+      <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" ResizeDirection="Rows" Background="Transparent" Height="6"/>
+      <DockPanel Grid.Row="2">
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Section}" Text="部件列表（勾选用于导出）"/>
+        <DataGrid x:Name="Results" IsReadOnly="True" AutoGenerateColumns="False" SelectionChanged="Selected" HeadersVisibility="Column" GridLinesVisibility="All" VerticalGridLinesBrush="#98A9BC">
+          <DataGrid.ColumnHeaderStyle>
+            <Style TargetType="DataGridColumnHeader">
+              <Setter Property="Background" Value="#EDF2F7"/>
+              <Setter Property="BorderBrush" Value="{Binding VerticalGridLinesBrush, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+              <Setter Property="BorderThickness" Value="0,0,1,1"/>
+              <Setter Property="Padding" Value="6,0"/>
+              <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+          </DataGrid.ColumnHeaderStyle>
+          <DataGrid.Columns>
+          <DataGridTemplateColumn Header="选" Width="42"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="{Binding Marked,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Click="MarkClicked"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+          <DataGridTextColumn Header="部件编号" Binding="{Binding Part.Number}" Width="*"/>
+          <DataGridTextColumn Header="订货编号" Binding="{Binding Part.Order}" Width="*"/>
+        </DataGrid.Columns></DataGrid>
+      </DockPanel>
+    </Grid></Border>
+    <GridSplitter Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Stretch" ResizeDirection="Columns" Background="Transparent" Width="6"/>
+    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="10"><Grid>
+      <Grid.RowDefinitions><RowDefinition Height="3*" MinHeight="130"/><RowDefinition Height="8"/><RowDefinition Height="2*" MinHeight="110"/></Grid.RowDefinitions>
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center"><Button x:Name="CopyNumber" Content="复制部件编号" Click="Copy" IsEnabled="False"/><Button x:Name="CopyOrder" Content="复制订货编号" Click="Copy" IsEnabled="False" Margin="0"/></WrapPanel>
+          <StackPanel><TextBlock x:Name="Heading" FontSize="17" FontWeight="SemiBold" Foreground="#18222E" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="Specs" Margin="0,2,0,0" Foreground="{StaticResource Muted}"/></StackPanel>
+        </DockPanel>
+        <TabControl SelectedIndex="0" Background="Transparent" BorderThickness="0">
+          <TabItem Header="公共属性"><DataGrid x:Name="Properties" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column"><DataGrid.Columns><DataGridTextColumn Header="分组" Binding="{Binding Group}" Width="Auto" MinWidth="90"/><DataGridTextColumn Header="属性" Binding="{Binding Name}" Width="Auto" MinWidth="110"/><DataGridTextColumn Header="值" Binding="{Binding Value}" Width="*"/></DataGrid.Columns></DataGrid></TabItem>
+          <TabItem Header="全部属性"><DataGrid x:Name="RawFields" IsReadOnly="True" AutoGenerateColumns="False" HeadersVisibility="Column"><DataGrid.Columns><DataGridTextColumn Header="来源" Binding="{Binding Group}" Width="Auto" MinWidth="90"/><DataGridTextColumn Header="属性" Binding="{Binding Name}" Width="Auto" MinWidth="110"/><DataGridTextColumn Header="原值" Binding="{Binding Value}" Width="*"/></DataGrid.Columns></DataGrid></TabItem>
+          <TabItem Header="附件与资料"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="4">
+            <TextBlock x:Name="AttachmentLabel" Style="{StaticResource Section}"/>
+            <ListBox x:Name="Attachments" DisplayMemberPath="Path" MaxHeight="180" BorderBrush="{StaticResource Line}"/>
+            <Button HorizontalAlignment="Left" Content="另存所选附件…" Click="SaveAttachment" Margin="0,8,0,0"/>
+            <TextBlock Margin="0,14,0,4" Text="外部资料（不会自动访问）" Foreground="{StaticResource Muted}"/>
+            <TextBox x:Name="External" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Padding="0"/>
+          </StackPanel></ScrollViewer></TabItem>
+          <TabItem Header="关于"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="4,4,10,4">
+            <TextBlock Text="easyEdzViewer" FontSize="19" FontWeight="SemiBold" Foreground="#18222E"/>
+            <TextBlock Text="离线 EDZ 部件浏览器" Foreground="{StaticResource Muted}" Margin="0,2,0,10"/>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,8"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="这个工具做什么"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="无需安装 EPLAN，直接打开本地 EDZ 部件包：按产品分类和制造商筛选，按部件编号、类型编号或订货编号查件，查看公共属性、图片、宏预览与附件，并把勾选的部件合并导出或逐部件导出。"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,8"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="开源地址"/>
+              <TextBox Text="https://github.com/zhq566/easyEdzViewer" IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0" Cursor="IBeam"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,8"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="使用边界"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="· 非 EPLAN 官方工具，未经其测试或认证。&#x0a;· 请仅处理你有权使用的部件包与附件。&#x0a;· 导出包可被本程序重开，但不等于通过 EPLAN 导入认证，正式使用前请在目标环境复核并保留原始包。&#x0a;· 二维宏显示已识别的图元，3D 宏显示内嵌静态预览，不支持旋转模型。"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="12"><StackPanel>
+              <TextBlock Style="{StaticResource Section}" Text="赞赏作者"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="赞赏完全自愿，不影响任何功能，也不构成购买、授权或技术支持协议。"/>
+              <Image Source="/EasyEdz.Viewer;component/Resources/coffee.jpg" Width="200" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,10,0,0" AutomationProperties.Name="作者赞赏码"/>
+            </StackPanel></Border>
+          </StackPanel></ScrollViewer></TabItem>
+        </TabControl>
+      </DockPanel>
+      <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" ResizeDirection="Rows" Background="Transparent" Height="6"/>
+      <Grid Grid.Row="2">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="6"/><ColumnDefinition/><ColumnDefinition Width="6"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="8" Background="White"><DockPanel>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Section}" Text="图片"/>
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Image x:Name="Preview" Stretch="Uniform" MouseLeftButtonDown="Zoom" ToolTip="双击使用 Windows 默认看图软件打开"/>
+            <TextBlock Grid.Row="1" x:Name="ImageStatus" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+            <ComboBox Grid.Row="2" x:Name="Pictures" Style="{StaticResource PreviewChoices}" DisplayMemberPath="Path" SelectionChanged="PictureChanged" MaxDropDownHeight="120" Margin="0,4,0,0" ToolTip="{Binding SelectedItem.Path, RelativeSource={RelativeSource Self}}"/>
+          </Grid>
+        </DockPanel></Border>
+        <Border Grid.Column="2" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="8" Background="White"><DockPanel>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Section}" Text="图形宏 / 原理图宏"/>
+          <ComboBox DockPanel.Dock="Top" Name="GraphicChoices" Style="{StaticResource PreviewChoices}" DisplayMemberPath="Title" SelectionChanged="MacroChanged"/>
+          <TextBlock DockPanel.Dock="Bottom" Name="GraphicMacros" TextWrapping="Wrap"/>
+          <Image Name="GraphicImage" Margin="4" Stretch="Uniform"/>
+        </DockPanel></Border>
+        <Border Grid.Column="4" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="6" Padding="8" Background="White"><DockPanel>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Section}" Text="3D 宏"/>
+          <ComboBox DockPanel.Dock="Top" Name="ModelChoices" Style="{StaticResource PreviewChoices}" DisplayMemberPath="Title" SelectionChanged="MacroChanged"/>
+          <TextBlock DockPanel.Dock="Bottom" Name="ThreeDMacros" TextWrapping="Wrap"/>
+          <Image Name="ModelImage" Margin="4" Stretch="Uniform"/>
+        </DockPanel></Border>
+      </Grid>
+    </Grid></Border>
+  </Grid>
+</DockPanel></Window>
